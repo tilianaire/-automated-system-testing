@@ -1,5 +1,46 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
+import random
+
+
+print("Select a system scenario: ")
+print(" 1. Healthy system")
+print(" 2. Degraded system")
+print(" 3. System Outage")
+
+selection = input("Enter your selection: ").strip().lower()
+
+if selection in ("1", "healthy", "healthy system"):
+    print("Simulating a healthy system...")
+    status = "healthy"
+    connected = True
+    cpu = random.randint(5, 85)
+    memory = random.randint(5, 85)
+    disk = random.randint(5, 90)
+
+elif selection in ("2", "degraded", "degraded system"):
+    print("Simulating a degraded system...")
+    status = "degraded"
+    connected = True
+    cpu = random.randint(86, 100)
+    memory = random.randint(86, 100)
+    disk = random.randint(5, 90)
+
+elif selection in ("3", "outage", "system outage"):
+    print("Simulating a system outage...")
+    status = "unhealthy"
+    connected = False
+    cpu = random.randint(86, 100)
+    memory = random.randint(86, 100)
+    disk = random.randint(91, 100)
+else:
+    print("Invalid selection. Defaulting to healthy system...")
+    status = "healthy"
+    connected = True
+    cpu = random.randint(5, 85)
+    memory = random.randint(5, 85)
+    disk = random.randint(5, 90)
+
 
 
 class SystemHandler(BaseHTTPRequestHandler):
@@ -9,21 +50,21 @@ class SystemHandler(BaseHTTPRequestHandler):
         # check the requested endpoint
         if self.path == "/health":
             response = {
-                "status": "healthy"
+                "status": status
             }
             status_code = 200
 
         elif self.path == "/database":
             response = {
-                "connected": True
+                "connected": connected
             }
             status_code = 200
 
         elif self.path == "/metrics":
             response = {
-                "cpu_percent": 25,
-                "memory_percent": 40,
-                "disk_percent": 50
+                "cpu_percent": cpu,
+                "memory_percent": memory,
+                "disk_percent": disk
             }
             status_code = 200
 
