@@ -1,4 +1,4 @@
-
+import os
 from checks import check_health, check_database, check_metrics
 from datetime import datetime
 
@@ -33,7 +33,8 @@ def main():
     print(f"Passed tests: {passed_tests}")
     print(f"Failed tests: {failed_tests}")
 
-    filename = datetime.now().strftime("test_report_%Y-%m-%d_%H-%M-%S.txt")
+    os.makedirs("reports", exist_ok=True)
+    filename = datetime.now().strftime("reports/test_report_%Y-%m-%d_%H-%M-%S.txt")
 
     with open(filename, "w") as file:
         file.write("Automated System Testing Report\n")

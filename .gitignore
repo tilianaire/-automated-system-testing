@@ -1,4 +1,13 @@
-.venv/
+# Python cache
 __pycache__/
 *.pyc
+
+# Virtual environment
+.venv/
+
+# Generated test reports
 reports/
+test_report*.txt
+
+# Environment variables
+.env
